@@ -47,7 +47,7 @@ POST JSON to the front door. Every call carries `kind` and, after login, `token`
 - `result {token, type, exam, right, total, grade, score, won, skills[{id,name,r,n}], weakest, badges}` → XP, level, badges.
 - `profile {token}` → `{profile, board, today:{exams,limit,writings,wlimit}}`.
 - `coach`, `writing`, `tasks`, `project_save/get/list`, `teacher_*` — see `supa/caravan/index.ts`.
-The Studio opens a game page with `#play&s=TOKEN~ID~ROLE~NAME~SHORT&x=SRC.LEN.TITLE`; `games/caravan-bridge.js` parses that and does the calls above. A game built elsewhere must use the same hash and the same calls (the 3D Rally needed an adapter — see the `RALLY_BRIDGE` script at the top of its page).
+The Studio opens a game page with `#play&s=TOKEN~ID~ROLE~NAME~SHORT&x=SRC.LEN.TITLE`; `games/caravan-bridge.js` parses that and does the calls above. A game built elsewhere must use the same hash and the same calls (the 3D Rally needed an adapter — see the `RALLY_BRIDGE` script at the top of its page; its source is kept in `quests/rally3d_bridge.js`. Since 9 Dec 2026 it picks one of 28 course topics at random for each run and falls back to the class bank when Claude cannot answer — limit, busy, error.)
 
 ## Build and publish (from a workspace that has the Cloudflare secrets)
 1. Edit sources. Studio: `python3 caravan/build_class.py`. Quests: `python3 caravan/quests/build.py`. Games: copy `caravan/games/*.html` to the slot file in `/mnt/user-data/outputs/`.
