@@ -4,7 +4,7 @@ set -e
 cd /home/claude/caravan
 python3 - <<'PY'
 import json
-slots={1:"/mnt/user-data/outputs/GE2-Game-Studio-CLASS-n8n.html",2:"/mnt/user-data/outputs/Class-Game-2-Two-Windows-Ajnan.html",3:"/mnt/user-data/outputs/Class-Game-3-2-Legends-Wijdan-Khlood.html",4:"/mnt/user-data/outputs/Slot-4-Word-Royale-HOST.html",5:"/mnt/user-data/outputs/Slot-5-Word-Royale-PLAYER.html",6:"/mnt/user-data/outputs/Slot-6-Wadi-Snakes-PLAYER.html",7:"/mnt/user-data/outputs/Slot-7-Wadi-Snakes-HOST.html",9:"/mnt/user-data/outputs/Slot-9-Khareef-Rally.html",11:"/mnt/user-data/outputs/Slot-11-Brew-Haha.html"}
+slots={1:"/mnt/user-data/outputs/GE2-Game-Studio-CLASS-n8n.html",2:"/mnt/user-data/outputs/Class-Game-2-Two-Windows-Ajnan.html",3:"/mnt/user-data/outputs/Class-Game-3-2-Legends-Wijdan-Khlood.html",4:"/mnt/user-data/outputs/Slot-4-Word-Royale-HOST.html",5:"/mnt/user-data/outputs/Slot-5-Word-Royale-PLAYER.html",6:"/mnt/user-data/outputs/Slot-6-Wadi-Snakes-PLAYER.html",7:"/mnt/user-data/outputs/Slot-7-Wadi-Snakes-HOST.html",8:"/mnt/user-data/outputs/Slot-8-Big-Shopping-Run.html",9:"/mnt/user-data/outputs/Slot-9-Khareef-Rally.html",11:"/mnt/user-data/outputs/Slot-11-Brew-Haha.html"}
 BUG=open('/home/claude/caravan/bugcatch.js',encoding='utf-8').read().strip()
 def inject(h):
     if 'CARAVAN_BUGCATCH' in h: return h

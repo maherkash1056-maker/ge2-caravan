@@ -16,7 +16,7 @@ Working rules live in the claude.ai project "26FL teaching" (docs `GE2-Caravan-h
 | 3D skin gallery (`ge2-caravan-gallery`) | `https://ge2-caravan-gallery.ge2-caravan.workers.dev/gallery/` |
 | Rally textures (`ge2-caravan-rally`) | `https://ge2-caravan-rally.ge2-caravan.workers.dev/tex/<file>` |
 
-Slots: 1 Studio · 2 Two Windows · 3 Legends · 4/5 Word Royale host/player · 6/7 Wadi Snakes player/host · 9 Khareef Rally (3D) · 11 Brew-Haha. (Slots 8 Fort of Taqah and 10 Dhow to Zanzibar were retired by the teacher on 9 Dec 2026 — removed from the Studio menu and from publish.sh; the quest sources stay in `quests/` for reference.)
+Slots: 1 Studio · 2 Two Windows · 3 Legends · 4/5 Word Royale host/player · 6/7 Wadi Snakes player/host · 8 The Big Shopping Run (platformer; source `quests/bolt/`) · 9 Khareef Rally (3D) · 11 Brew-Haha. (Slots 8 Fort of Taqah and 10 Dhow to Zanzibar were retired by the teacher on 9 Dec 2026 — removed from the Studio menu and from publish.sh; the quest sources stay in `quests/` for reference.)
 
 ## Layout
 ```
@@ -53,7 +53,7 @@ The Studio opens a game page with `#play&s=TOKEN~ID~ROLE~NAME~SHORT&x=SRC.LEN.TI
 1. Edit sources. Studio: `python3 caravan/build_class.py`. Quests: `python3 caravan/quests/build.py`. Games: copy `caravan/games/*.html` to the slot file in `/mnt/user-data/outputs/`.
 2. Syntax-check every inline `<script>` (`new Function(src)`), run the Playwright test, look at a screenshot at phone width.
 3. `bash caravan/publish.sh` (reads `caravan/secrets/cf_token`, `cf_account` — never committed).
-4. Run the n8n sync workflow `d70f3mpVS0pjJSXF`. Without the Cloudflare secrets, a Studio change can instead be pushed straight into the GE2 App table with the n8n workflow `7RFsNaunHLhHLUx6` ("Patch a page slot": POST {part, edits:[{find,replace}]} or {part, html}); the Cloudflare slot copy is then stale until the next publish.sh, wait ~60 s, `python3 caravan/verify_live.py` → 11 × IDENTICAL.
+4. Run the n8n sync workflow `d70f3mpVS0pjJSXF`. Without the Cloudflare secrets, a page can be published from this repo: commit the built slot file to `caravan/slots/` (bug catcher already injected), push, then run the n8n workflow `m6zLJXFQDjcPWoq6` ("Publish a page slot from GitHub": POST {part, path:"caravan/slots/<file>"}) — the repo is public, so n8n fetches the raw file. Small edits to a live slot go through `7RFsNaunHLhHLUx6` ("Patch a page slot": POST {part, edits:[{find,replace}]} or {part, html}); the Cloudflare slot copy is then stale until the next publish.sh, wait ~60 s, `python3 caravan/verify_live.py` → 11 × IDENTICAL.
 5. Tell the teacher: "live — close the tab and reopen the link".
 
 Supabase: project `ge2-caravan` (eu-central-1); deploy `supa/caravan/index.ts` as function `caravan` (verify_jwt off) after `tsc` passes. Secrets (ANTHROPIC_API_KEY, IMPORT_KEY, PEPPER) are set in the Supabase dashboard by the teacher — never in code, never in chat.
