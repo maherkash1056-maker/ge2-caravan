@@ -39,6 +39,9 @@ studio/
   class_template.html     the Studio (tabs: play, make, exam, project, teacher); core.js/exam.js/editor.js + mod_*.js are its parts
 ```
 
+## Login gate
+Single-player game pages (slots 8, 9, 11) start with `quests/caravan_gate.html` (marker CARAVAN_GATE): without a session in the address hash the page shows a lock screen and nothing else runs, so games cannot be played anonymously with their built-in question packs. The Studio's Play tab shows the game cards only after login. publish.sh does not inject the gate — keep it in the slot files.
+
 ## The protocol (what a game or page sends to the server)
 POST JSON to the front door. Every call carries `kind` and, after login, `token`.
 - `login {id, pin, device}` → `{ok, token, name, role}`; `set_pin` first time.
