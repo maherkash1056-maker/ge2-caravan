@@ -39,6 +39,9 @@ studio/
   class_template.html     the Studio (tabs: play, make, exam, project, teacher); core.js/exam.js/editor.js + mod_*.js are its parts
 ```
 
+## Solo games = full GE2 papers (9 Dec 2026)
+All three solo games (slot 8 The Big Shopping Run, 9 Khareef Rally, 11 Brew-Haha) run on `quests/shared/caravan_paper.js` (marker CARAVAN_PAPER): before playing, the student chooses **Reading FE paper (25 Q)** or **Listening FE paper (25 Q)** and the source **Claude / classmates' exams (bank) / my own exams**. Every Claude prompt carries the COURSE RULE (GE2 delivery plan: Pathways 2 themes + vocabulary from `quests/shared/themes.json`, any topic inside a theme is allowed if it respects Muslim Omani culture; no evolution) and one randomly chosen theme with its word list. No built-in question packs when a student is logged in: if a paper cannot be obtained, the game shows Try again / Choose another source. Listening papers: the Shopping Run plays each recording beside its question group; the Rally and Brew-Haha play the recordings first (notes), then ask. Build scripts: `quests/shared/build_*.py` (Rally and Brew rebuild from the live slot copies).
+
 ## Login gate
 Single-player game pages (slots 8, 9, 11) start with `quests/caravan_gate.html` (marker CARAVAN_GATE): without a session in the address hash the page shows a lock screen and nothing else runs, so games cannot be played anonymously with their built-in question packs. The Studio's Play tab shows the game cards only after login. publish.sh does not inject the gate — keep it in the slot files.
 
